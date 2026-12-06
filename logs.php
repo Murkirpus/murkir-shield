@@ -1077,7 +1077,7 @@ if ($api === 'autoban') {
     json(['mode' => $cfg['mode'], 'rules' => $cfg['rules'], 'defaults' => AUTOBAN_RULES, 'timeouts' => BLOCK_TIMEOUTS, 'staticLogged' => ($st['static'] ?? 0) > time() - 86400, 'last' => storeRead('autoban_last'), 'journal' => array_slice(autobanJournal(), -400),
           'admins' => storeRead('admins'), 'tracked' => count($st['ips'] ?? []), 'enabled' => blockEnabled(),
           'dataDir' => dataDir(), 'dataOk' => rtrim(DATA_DIR, '/') === dataDir(), 'user' => $user, 'script' => __FILE__,
-          'php' => is_file($pv = PHP_BINDIR . '/php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION) ? $pv : PHP_BINDIR . '/php', 'maxHour' => AUTOBAN_MAX_PER_HOUR, 'window' => AUTOBAN_WINDOW, 'skipBots' => AUTOBAN_SKIP_BOTS, 'white' => array_merge(autobanWhite()['ip'], autobanWhite()['url']), 'now' => time()]);
+          'php' => PHP_BINDIR . '/php' . PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION, 'maxHour' => AUTOBAN_MAX_PER_HOUR, 'window' => AUTOBAN_WINDOW, 'skipBots' => AUTOBAN_SKIP_BOTS, 'white' => array_merge(autobanWhite()['ip'], autobanWhite()['url']), 'now' => time()]);
 }
 if ($api === 'autoban_set') {
     requireCsrf();
