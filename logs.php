@@ -1393,8 +1393,8 @@ button.primary-danger{background:var(--fake);border-color:var(--fake);color:#fff
   <select id="file" title="Какие логи показывать">
     <option value="all">📚 Все логи (<?= $readableCount ?>)</option>
     <?php foreach ($logs as $k => $l): ?>
-      <option value="<?= htmlspecialchars($k) ?>" <?= $l['readable'] ? '' : 'disabled' ?>><?= htmlspecialchars($l['label']) ?> — <?= htmlspecialchars($l['path']) ?><?= $l['readable'] ? '' : ' (нет прав)' ?></option>
-    <?php endforeach ?>
+  <option value="<?= htmlspecialchars((string)$k) ?>" <?= $l['readable'] ? '' : 'disabled' ?>><?= htmlspecialchars($l['label']) ?> — <?= htmlspecialchars($l['path']) ?><?= $l['readable'] ? '' : ' (нет прав)' ?></option>
+<?php endforeach ?>
   </select>
   <select id="period" title="Период">
     <option value="0">⏱ Всё загруженное</option><option value="300">5 минут</option><option value="900">15 минут</option>
